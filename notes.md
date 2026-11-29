@@ -7,43 +7,57 @@ Resumo das suas mudanças (estado atual)
 
 Commitado e enviado
 
-No branch read-repo, há 1 commit (f8d596c) que adiciona o notes.md (43 linhas). É o conteúdo do PR #530.
+No branch read-repo, que está no PR #530:
+
+┌─────────┬─────────────────────────────────────┐
+│ Commit  │              O que fez              │
+├─────────┼─────────────────────────────────────┤
+│ f8d596c │ Adicionou o notes.md                │
+├─────────┼─────────────────────────────────────┤
+│ 6f7af1a │ Atualizou o notes.md com sua edição │
+└─────────┴─────────────────────────────────────┘
 
 Local, sem commit
 
-┌───────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│              Arquivo              │                                                    O que mudou                                                     │
-├───────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ README.md                         │ Título ### Adicionando Para a Lição e linha Marcio Rebello - Teste no final, sem quebra de linha no fim do arquivo │
-├───────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ scripts/check.js (linhas 11 e 16) │ Nas duas mensagens de erro, . virou !                                                                              │
-├───────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ scripts/check.js (linha 6)        │ const path virou const pathx                                                                                       │
-└───────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│               Arquivo               │                                                    O que mudou                                                     │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ README.md                           │ Título ### Adicionando Para a Lição e linha Marcio Rebello - Teste no final, sem quebra de linha no fim do arquivo │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ scripts/check.js, linha 6           │ const path virou const pathx                                                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ scripts/check.js, mensagens de erro │ . virou ! nas duas                                                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ scripts/check.js, depois dos if     │ Novo: função fail(message)                                                                                         │
+└─────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-O d solto que apontei antes não está mais no arquivo, pois o removi a seu pedido.
+⚠️ Pontos que parecem sem querer
 
-⚠️ Alteração aparentemente sem querer
-
-pathx em scripts/check.js:6. Essa mudança apareceu depois do meu primeiro resumo. Só a declaração foi renomeada, e a linha 8 continua usando path. Por isso o script quebra:
+1. pathx na linha 6 (quebra o script). Continua lá desde o resumo anterior. A linha 8 usa path, e o resultado é:
 
 ReferenceError: path is not defined
 exit=1
 
-A correção é voltar a linha 6 para:
+Correção: const path = require("path");
 
-const path = require("path");
+2. Função fail sem uso (parece incompleto). Os dois if ainda chamam console.error e process.exit(1) diretamente. Ela não causa erro, só não faz nada. Para concluir, troque o conteúdo de cada if por uma chamada a fail(...):
+
+if (!fs.existsSync(file)) {
+  fail("notes.md is missing. Add it with your prediction and Claude's summary, then push again!");
+}
+
+if (fs.readFileSync(file, "utf8").trim().length === 0) {
+  fail("notes.md is empty. Add your prediction and Claude's summary, then push again!");
+}
+
+Também sugiro mover a função para logo abaixo de const file = ..., por legibilidade.
 
 Impacto no PR
 
-O pathx não está no PR #530, que contém só o notes.md. Ele só afetaria o check do GitHub se você o commitasse e enviasse.
-
-O notes.md enviado também não menciona essa alteração, porque descreve o estado anterior.
-
-Não alterei nada desta vez. Quer que eu corrija a linha 6?
+O PR contém só os commits do notes.md, portanto esses problemas não estão nele. Não editei nenhum arquivo nesta checagem.
 
 ### Marcio
 
-O Claude achou uma edição que tinha feito sem querer e gerou um erro no js, sem querer mudei o nome da variavel de path para pathx e ele me alertou
+O Claude achou uma edição que tinha feito sem querer e gerou um erro no js, sem querer mudei o nome da variavel de path para pathx e ele me alertou e também alertou para a function fail sem utilidade
 
 
